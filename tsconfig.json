@@ -1,0 +1,19 @@
+// tsconfig.json
+{
+  "compilerOptions": {
+    /* Base Options: Configuraciones fundamentales */
+    "target": "ES2020",           // A qué versión de JS vamos a compilar (Node moderno soporta ES2020+)
+    "module": "commonjs",         // Node usa CommonJS por defecto para la interoperabilidad
+    "lib": ["ES2020"],            // Librerías base que incluimos
+    "outDir": "./dist",           // Dónde se guardará el código JS compilado
+    "rootDir": "./src",           // Dónde está nuestro código fuente TS
+    "strict": true,               // ACTIVA TODAS LAS REGLAS ESTRICTAS. Fundamental para código robusto.
+    "esModuleInterop": true,      // Permite importar módulos CommonJS como si fueran ES Modules.
+    "skipLibCheck": true,         // Salta la verificación de tipos en archivos de definición (.d.ts) para acelerar la compilación.
+    "forceConsistentCasingInFileNames": true, // Evita problemas en sistemas operativos con distinción de mayúsculas/minúsculas.
+    "moduleResolution": "node",
+    "declaration": true,          // Genera archivos .d.ts (útil si esto es una librería para otros)
+  },
+  "include": ["src/**/*", "tests"],        // Qué compilar
+  "exclude": ["node_modules", "**/*.test.ts"] // Qué no compilar para producción
+}
