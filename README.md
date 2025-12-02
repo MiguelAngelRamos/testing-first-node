@@ -15,3 +15,8 @@ npm install --save-dev @types/jest @types/node @types/sinon jest sinon ts-jest t
 ```sh
 npx tsc --init
 ```
+
+## Iniciar el proyecto de testing con Jest
+```sh
+npx ts-jest config:init
+```

@@ -9,6 +9,7 @@ export interface User {
 
 export class UserService {
   private users: User[] = [];
+
   // Clean Code: Inyección de dependencias en el constructor.
   // Recibimos cualquier cosa que cumpla con la interfaz ILogger.
   constructor(private readonly logger: ILogger) {}
