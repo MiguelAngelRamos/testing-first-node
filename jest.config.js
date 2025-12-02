@@ -10,7 +10,7 @@ module.exports = {
   // Buscamos en la carpeta 'tests', cualquier archivo que termine en .test.ts o .spec.ts
   testMatch: ['**/tests/**/*.test.ts'],
 
-  // --- Configuración de Cobertura (Requisito de la imagen) ---
+  // --- Configuración de Cobertura  ---
   collectCoverage: true, // Activar recolección automática
   coverageDirectory: 'coverage', // Carpeta donde se guardará el reporte
   coverageReporters: ['text', 'lcov', 'html'], // Formatos: texto en consola, lcov para CI, html para verlo en navegador
