@@ -54,6 +54,17 @@ describe('UserService', () => {
 
     // Verificamos que el metodo info fue llamado EXACTAMENTE UNA VEZ
     expect((loggerStub.info as sinon.SinonStub).calledOnce).toBe(true);
+
+    expect((loggerStub.info as sinon.SinonStub).firstCall.args[0]).toContain(`Usuario creado: ${username}`);
+
   })
   
+  it('deberia lanzar un error si el username está vacio y crear el log del error', () => {
+    expect(() => {
+      userService.addUser('');
+    }).toThrow('Username is required');
+    // not Called es una propiedad SinonStub que devuelve true si nunca se llamo
+    expect((loggerStub.info as sinon.SinonStub).notCalled).toBe(true);
+    expect((loggerStub.error as sinon.SinonStub).calledOnce).toBe(true);
+  })
 })

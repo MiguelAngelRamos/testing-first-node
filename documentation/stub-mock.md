@@ -12,3 +12,18 @@ Un mock, en cambio, es como un “doble espía”: no solo reemplaza el comporta
 Bueno, en general depende un poco de qué quieres lograr. Si solo necesitas simular un comportamiento predecible y no te importa tanto cuántas veces se llamó la función o con qué argumentos, un stub es tu herramienta sencilla. Es perfecto para cuando solo quieres un “falso” que devuelva algo fijo y listo.
 
 Ahora, si necesitas asegurarte de que una función se llamó las veces correctas, con los parámetros correctos, o si quieres verificar el orden de las llamadas, ahí es donde un mock brilla. En pocas palabras, el stub te ayuda a simplificar una prueba sin meterte en tantos detalles, mientras que el mock te da esa potencia extra para verificar interacciones.
+
+
+
+```ts 
+
+const mockLogger = sinon.mock(logger);
+
+// Establecer una expectativa antes
+mockLogger.expects('info').once().withArgs('mensaje')
+
+userService.addUser('Catalina')
+
+mockLogger.verify()
+
+```
